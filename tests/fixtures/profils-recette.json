@@ -1,0 +1,37 @@
+{
+  "kind": "profils",
+  "schemaVersion": 1,
+  "templateVersion": "1.0.1-test",
+  "items": [
+    {
+      "id": "ex-recette-compta",
+      "label": "Comptabilité de démonstration",
+      "category": "Recette",
+      "tasks": [
+        {
+          "taskId": "T006",
+          "resources": [
+            {
+              "id": "ex-equipe",
+              "label": "Partage fictif d’équipe",
+              "detail": "Lecture de démonstration."
+            }
+          ]
+        },
+        {
+          "taskId": "T039"
+        }
+      ]
+    },
+    {
+      "id": "ex-recette-sante",
+      "label": "Santé de démonstration",
+      "category": "Recette",
+      "tasks": [
+        {
+          "taskId": "T056"
+        }
+      ]
+    }
+  ]
+}

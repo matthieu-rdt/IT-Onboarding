@@ -1,0 +1,97 @@
+{
+  "kind": "equipements",
+  "schemaVersion": 1,
+  "templateVersion": "1.0.0",
+  "items": [
+    {
+      "id": "portable",
+      "label": "Ordinateur portable",
+      "tasks": [
+        {
+          "taskId": "T013"
+        }
+      ]
+    },
+    {
+      "id": "fixe",
+      "label": "Ordinateur fixe",
+      "tasks": [
+        {
+          "taskId": "T015"
+        }
+      ]
+    },
+    {
+      "id": "leger",
+      "label": "Client léger RDS",
+      "tasks": [
+        {
+          "taskId": "T016"
+        }
+      ]
+    },
+    {
+      "id": "ecran",
+      "label": "Écran externe",
+      "tasks": [
+        {
+          "taskId": "T029"
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "label": "Téléphone portable",
+      "tasks": [
+        {
+          "taskId": "T010"
+        }
+      ]
+    },
+    {
+      "id": "tel-fixe",
+      "label": "Téléphone fixe",
+      "tasks": [
+        {
+          "taskId": "T030"
+        }
+      ]
+    },
+    {
+      "id": "dect",
+      "label": "Téléphone DECT",
+      "tasks": [
+        {
+          "taskId": "T012"
+        }
+      ]
+    },
+    {
+      "id": "casque",
+      "label": "Casque ou micro",
+      "tasks": [
+        {
+          "taskId": "T031"
+        }
+      ]
+    },
+    {
+      "id": "dock",
+      "label": "Dock USB-C",
+      "tasks": [
+        {
+          "taskId": "T032"
+        }
+      ]
+    },
+    {
+      "id": "imprimante",
+      "label": "Imprimante personnelle",
+      "tasks": [
+        {
+          "taskId": "T052"
+        }
+      ]
+    }
+  ]
+}

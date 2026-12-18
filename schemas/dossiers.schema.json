@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Onboarding IT — dossiers",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "dossiers"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "exportedAt": {
+      "type": "string",
+      "minLength": 24,
+      "maxLength": 24,
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "dossiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "const": "dossier"
+          },
+          "schemaVersion": {
+            "const": 1
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+          },
+          "fields": {
+            "type": "object",
+            "properties": {
+              "firstName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "lastName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "adLogin": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 120
+              },
+              "email": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 200
+              },
+              "job": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 120
+              },
+              "arrival": {
+                "anyOf": [
+                  {
+                    "const": ""
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 10,
+                    "format": "date"
+                  }
+                ]
+              },
+              "glpi": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 100
+              },
+              "technician": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 120
+              },
+              "note": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 2000
+              },
+              "needs": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "firstName",
+              "lastName",
+              "adLogin",
+              "email",
+              "job",
+              "arrival",
+              "glpi",
+              "technician",
+              "note",
+              "needs"
+            ],
+            "additionalProperties": false
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 180
+                  }
+                },
+                "required": [
+                  "id",
+                  "label"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "equipment": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100,
+            "uniqueItems": false
+          },
+          "versions": {
+            "type": "object",
+            "properties": {
+              "taches": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+              },
+              "profils": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+              },
+              "equipements": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+              }
+            },
+            "required": [
+              "taches",
+              "profils",
+              "equipements"
+            ],
+            "additionalProperties": false
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1000
+                },
+                "category": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99999
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "dependencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+                  },
+                  "maxItems": 50,
+                  "uniqueItems": true
+                },
+                "resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 600
+                      },
+                      "status": {
+                        "enum": [
+                          "todo",
+                          "done",
+                          "na"
+                        ]
+                      },
+                      "updatedAt": {
+                        "type": "string",
+                        "minLength": 24,
+                        "maxLength": 24,
+                        "format": "date-time",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label",
+                      "detail",
+                      "status",
+                      "updatedAt"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": false
+                },
+                "reference": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 500
+                },
+                "status": {
+                  "enum": [
+                    "todo",
+                    "doing",
+                    "waiting",
+                    "done",
+                    "na"
+                  ]
+                },
+                "previousStatus": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "todo",
+                        "doing",
+                        "waiting",
+                        "na"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2000
+                },
+                "createdAt": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24,
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24,
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+                },
+                "completedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 24,
+                      "maxLength": 24,
+                      "format": "date-time",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "description",
+                "category",
+                "order",
+                "required",
+                "dependencies",
+                "resources",
+                "reference",
+                "status",
+                "previousStatus",
+                "comment",
+                "createdAt",
+                "updatedAt",
+                "completedAt"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500,
+            "uniqueItems": false
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24,
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+                },
+                "action": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "at",
+                "action"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20000,
+            "uniqueItems": false
+          },
+          "createdAt": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24,
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+          },
+          "updatedAt": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24,
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+          },
+          "archivedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 24,
+                "maxLength": 24,
+                "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finalizedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 24,
+                "maxLength": 24,
+                "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "schemaVersion",
+          "id",
+          "fields",
+          "profile",
+          "equipment",
+          "versions",
+          "tasks",
+          "history",
+          "createdAt",
+          "updatedAt",
+          "archivedAt",
+          "finalizedAt"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 500,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "kind",
+    "schemaVersion",
+    "exportedAt",
+    "dossiers"
+  ],
+  "additionalProperties": false
+}

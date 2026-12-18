@@ -1,0 +1,13 @@
+{
+  "kind": "profils",
+  "schemaVersion": 1,
+  "templateVersion": "1.0.0",
+  "items": [
+    {
+      "id": "ex-invalide",
+      "label": "<img src=x onerror=alert(1)>",
+      "category": "Recette",
+      "tasks": []
+    }
+  ]
+}

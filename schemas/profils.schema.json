@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Onboarding IT — profils",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "profils"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "templateVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "taskId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+                },
+                "resources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 600
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label",
+                      "detail"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 100,
+                  "uniqueItems": false
+                }
+              },
+              "required": [
+                "taskId"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 250,
+            "uniqueItems": false
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "tasks",
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 250,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "kind",
+    "schemaVersion",
+    "templateVersion",
+    "items"
+  ],
+  "additionalProperties": false
+}

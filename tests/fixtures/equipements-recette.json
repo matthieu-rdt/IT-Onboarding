@@ -1,0 +1,20 @@
+{
+  "kind": "equipements",
+  "schemaVersion": 1,
+  "templateVersion": "1.0.1-test",
+  "items": [
+    {
+      "id": "portable",
+      "label": "Portable de démonstration",
+      "tasks": [
+        {
+          "taskId": "T006",
+          "resources": [
+            {"id": "ex-poste", "label": "Partage fictif du poste", "detail": "Lecture de démonstration."}
+          ]
+        },
+        {"taskId": "T013"}
+      ]
+    }
+  ]
+}

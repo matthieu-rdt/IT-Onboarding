@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Onboarding IT</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/js/schema.js"></script>
+  <script defer src="assets/js/model.js"></script>
+  <script defer src="config/demarrage.js"></script>
+  <script defer src="assets/js/io.js"></script>
+  <script defer src="assets/js/dom.js"></script>
+  <script defer src="assets/js/arrivees.js"></script>
+  <script defer src="assets/js/checklist.js"></script>
+  <script defer src="assets/js/synthese.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">IT</span><div>Onboarding IT</div></div>
+      <nav id="navigation" aria-label="Navigation principale">
+        <button type="button" data-view="dashboard"><span aria-hidden="true">▦</span> Tableau de bord</button>
+        <button type="button" data-view="new"><span aria-hidden="true">＋</span> Nouvel utilisateur</button>
+        <button type="button" data-view="checklist"><span aria-hidden="true">☑</span> Checklist</button>
+        <button type="button" data-view="summary"><span aria-hidden="true">▤</span> Synthèse GLPI</button>
+      </nav>
+      <div class="side-footer"><span class="live-dot" aria-hidden="true"></span> Session locale <span class="version">v1.3.0</span></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span id="save-state" class="save-state" role="status">Session locale</span>
+        <div class="top-actions">
+          <button type="button" id="import-dossiers" class="button secondary">Ouvrir des dossiers</button>
+          <button type="button" id="import-config" class="button secondary">Importer la configuration</button>
+          <button type="button" id="export-all" class="button secondary">Exporter tous les dossiers</button>
+        </div>
+      </header>
+      <input type="file" id="dossier-files" accept=".json,application/json" multiple hidden>
+      <input type="file" id="config-files" accept=".json,application/json" multiple hidden>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <main id="main" tabindex="-1"></main>
+    </div>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-title"></dialog>
+  <noscript>Activez JavaScript dans votre navigateur pour ouvrir la checklist locale.</noscript>
+</body>
+</html>

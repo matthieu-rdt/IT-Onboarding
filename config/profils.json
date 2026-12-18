@@ -1,0 +1,137 @@
+{
+  "kind": "profils",
+  "schemaVersion": 1,
+  "templateVersion": "1.0.0",
+  "items": [
+    {
+      "id": "ex-compta",
+      "label": "Comptabilité",
+      "tasks": [
+        {
+          "taskId": "T055"
+        }
+      ],
+      "category": "Administratif"
+    },
+    {
+      "id": "ex-rh",
+      "label": "Ressources humaines",
+      "tasks": [
+        {
+          "taskId": "T055"
+        }
+      ],
+      "category": "Administratif"
+    },
+    {
+      "id": "ex-sec",
+      "label": "Secrétariat",
+      "tasks": [
+        {
+          "taskId": "T055"
+        }
+      ],
+      "category": "Administratif"
+    },
+    {
+      "id": "ex-dir",
+      "label": "Direction",
+      "tasks": [
+        {
+          "taskId": "T055"
+        }
+      ],
+      "category": "Administratif"
+    },
+    {
+      "id": "ex-admin",
+      "label": "Personnel administratif",
+      "tasks": [
+        {
+          "taskId": "T055"
+        }
+      ],
+      "category": "Administratif"
+    },
+    {
+      "id": "ex-inf",
+      "label": "Infirmier",
+      "tasks": [
+        {
+          "taskId": "T056"
+        }
+      ],
+      "category": "Santé"
+    },
+    {
+      "id": "ex-med",
+      "label": "Médecin",
+      "tasks": [
+        {
+          "taskId": "T056"
+        }
+      ],
+      "category": "Santé"
+    },
+    {
+      "id": "ex-ergo",
+      "label": "Ergothérapeute",
+      "tasks": [
+        {
+          "taskId": "T056"
+        }
+      ],
+      "category": "Santé"
+    },
+    {
+      "id": "ex-psycho",
+      "label": "Psychomotricien",
+      "tasks": [
+        {
+          "taskId": "T056"
+        }
+      ],
+      "category": "Santé"
+    },
+    {
+      "id": "ex-psychologue",
+      "label": "Psychologue",
+      "tasks": [
+        {
+          "taskId": "T056"
+        }
+      ],
+      "category": "Santé"
+    },
+    {
+      "id": "ex-educ",
+      "label": "Personnel éducatif",
+      "tasks": [
+        {
+          "taskId": "T059"
+        }
+      ],
+      "category": "Autres"
+    },
+    {
+      "id": "ex-tech",
+      "label": "Personnel technique",
+      "tasks": [
+        {
+          "taskId": "T059"
+        }
+      ],
+      "category": "Autres"
+    },
+    {
+      "id": "ex-it",
+      "label": "Personnel informatique",
+      "tasks": [
+        {
+          "taskId": "T059"
+        }
+      ],
+      "category": "Autres"
+    }
+  ]
+}
