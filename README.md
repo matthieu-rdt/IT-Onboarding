@@ -1,4 +1,4 @@
-# Onboarding IT 1.3.0
+# Onboarding IT
 
 Onboarding IT aide l’équipe informatique à préparer l’arrivée de collaborateurs et à produire un compte rendu à verser manuellement dans GLPI. GLPI reste le référentiel des équipements, des utilisateurs et des interventions.
 
