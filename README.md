@@ -1,16 +1,26 @@
-# Onboarding IT
+# Onboarding IT 1.3.0
 
 Onboarding IT aide l’équipe informatique à préparer l’arrivée de collaborateurs et à produire un compte rendu à verser manuellement dans GLPI. GLPI reste le référentiel des équipements, des utilisateurs et des interventions.
 
-## Premier lancement
+## Premier lancement depuis GitHub
 
-1. Extrayez l’archive dans un dossier de travail local. Conservez l’arborescence.
-2. Ouvrez **index.html** dans un navigateur de bureau récent avec JavaScript activé.
-3. Depuis **Ouvrir des dossiers**, choisissez **templates/dossier-exemple.json** pour découvrir une arrivée fictive. Pour votre première arrivée, utilisez **Nouvel utilisateur**.
-4. Si vous avez préparé une configuration locale, chargez ses JSON via **Importer la configuration** avant la création.
-5. Utilisez **Sauvegarder JSON** sur un dossier ou **Exporter tous les dossiers** dans la barre supérieure. Vérifiez le téléchargement, puis rangez le fichier à l’emplacement autorisé.
+Vous avez seulement besoin d’un navigateur de bureau. L’application fonctionne hors ligne une fois téléchargée, sans installation ni compte supplémentaire.
 
-L’application s’ouvre directement avec le protocole local `file:`. Elle fonctionne sans installation, serveur, compte, dépendance de production ou accès Internet. Node.js sert uniquement à la maintenance et aux tests.
+1. Sur la page du dépôt GitHub, cliquez sur **Code → Download ZIP**. [Documentation GitHub](https://docs.github.com/fr/repositories/working-with-files/using-files/downloading-source-code-archives)
+2. Sous Windows, faites un clic droit sur le ZIP et choisissez **Extraire tout…**. Gardez les fichiers et sous-dossiers ensemble.
+3. Dans le dossier extrait, double-cliquez sur `index.html`. Si le fichier s’ouvre dans un éditeur, faites **Ouvrir avec** et choisissez votre navigateur.
+4. Cliquez sur **Ouvrir des dossiers** et sélectionnez [le dossier fictif](templates/dossier-exemple.json) dans le dossier `templates`. Essayez le bouton **Fait** et ouvrez **Synthèse GLPI** pour voir le compte rendu.
+
+## Créer et retrouver une checklist
+
+1. Cliquez sur **Nouvel utilisateur**, renseignez le prénom et le nom, puis choisissez si besoin un profil métier et des équipements.
+2. Vérifiez la **Prévisualisation**, puis cliquez sur **Créer l’utilisateur**. Utilisez **Fait** ou le menu de statut pour suivre les tâches.
+3. Avant de fermer l’onglet, cliquez sur **Sauvegarder JSON** et vérifiez que le fichier est présent dans vos téléchargements. Pour reprendre votre travail, sélectionnez ce fichier via **Ouvrir des dossiers**. **Exporter tous les dossiers** permet de sauvegarder les dossiers ouverts en un seul fichier.
+4. Dans **Synthèse GLPI**, cliquez sur **Copier le compte rendu** et collez-le dans votre ticket GLPI.
+
+### Personnaliser un profil
+
+Sélectionnez un profil dans **Nouvel utilisateur**, puis cliquez sur **Modifier les tâches du profil**. **Enregistrer le profil** actualise la prévisualisation. **Sauvegarder les profils (JSON)** télécharge `profils.json`. À la prochaine session, ouvrez ce fichier via **Importer la configuration** pour retrouver vos réglages.
 
 ## Organisation
 
@@ -27,7 +37,7 @@ L’application s’ouvre directement avec le protocole local `file:`. Elle fonc
 ## Sauvegarde et limites
 
 - La session de travail est en mémoire. Chaque onglet est indépendant. Réimportez les dossiers et vos réglages JSON à chaque nouvelle session. Un dossier ouvert contient déjà l’instantané de ses tâches.
-- Les dossiers et exports JSON/TXT/HTML contiennent des données personnelles et se téléchargent en clair. Vérifiez le dossier de téléchargement et évitez tout emplacement qui se synchronise sans autorisation.
+- Les dossiers et exports JSON/TXT/HTML contiennent des données personnelles et se téléchargent en clair. Rangez-les dans un emplacement de travail autorisé. Évitez de les déposer sur GitHub.
 - La configuration initiale fournit des profils et des associations fictifs. Configurez et validez les habilitations avec vos règles internes avant un usage opérationnel.
 - Le navigateur choisit le dossier de téléchargement. Les répertoires fournis servent au classement. Un téléchargement lancé doit être vérifié avant de fermer l’onglet.
 - Les navigateurs et politiques d’entreprise peuvent limiter le presse-papiers, les téléchargements multiples ou l’avertissement de fermeture. En cas de restriction du presse-papiers, le compte rendu est sélectionné pour copie manuelle.
